@@ -1,0 +1,11 @@
+{
+  "name": "placement-team",
+  "owner": { "name": "rawmatterx" },
+  "plugins": [
+    {
+      "name": "placement-team",
+      "source": "./",
+      "description": "Multi-agent placement team for Indian freshers: daily job, drive and internship hunt with tailored CVs, cover letters and Telegram reports."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "placement-team",
+  "version": "0.1.0",
+  "description": "A multi-agent placement team for Indian engineering students and freshers: finds fresher jobs, off-campus drives and final-year internships (never LinkedIn), checks eligibility, tailors a fact-checked one-page CV and cover letter per job, tracks applications and sends organised reports with application packs on Telegram. You always apply yourself.",
+  "author": { "name": "rawmatterx" },
+  "license": "MIT",
+  "keywords": ["jobs", "placements", "freshers", "internships", "india", "resume", "career", "agents"]
+}
