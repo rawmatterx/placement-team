@@ -63,3 +63,12 @@ def test_end_to_end_tmpdir(tmp_path):
                        capture_output=True, text=True, env={"PYTHONPATH": str(ROOT), "PATH": "/usr/bin:/bin"})
     assert r.returncode == 0, r.stderr
     assert json.loads((tmp_path / "runs" / "2026-12-03" / "candidates.json").read_text()) == []
+
+
+def test_home_city_read_from_candidate_profile(tmp_path, monkeypatch):
+    from pt import __main__ as cli
+    monkeypatch.chdir(tmp_path)
+    assert cli._home_city() == ""
+    (tmp_path / "profile").mkdir()
+    (tmp_path / "profile" / "candidate.md").write_text("name: Test User\n- city: Indore \nbatch: 2027\n")
+    assert cli._home_city() == "Indore"

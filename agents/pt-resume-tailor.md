@@ -9,7 +9,7 @@ Workspace: the folder named in your prompt (default `~/placement-team`); every p
 
 ## Do this, per card
 1. Read `profile/master_cv.md` (the only source of facts) and the card, then fetch the posting at the card's `link` to see what it asks for. If the page won't load, tailor from the role title and the card's reason.
-2. Write `runs/<date>/cvs/<id>.md` in the same Markdown structure as the master (`# Name`, contact lines, `## Section` headings, `- ` bullets). You may reorder sections and bullets, reword the summary toward this role, and drop weak lines to keep one page. You may name the company and role in the summary, using a clean human title (e.g. "the Software Testing & Diagnostic internship at Rolls-Royce"), never the raw posting title with codes, dashes or years. You may not add any skill, tool, number, project, employer or certificate that is not in the master.
+2. Write `runs/<date>/cvs/<id>.md` in the same Markdown structure as the master (`# Name`, contact lines, `## Section` headings, `- ` bullets). You may reorder sections and bullets, reword the summary toward this role, and drop weak lines to keep one page. You may name the company and role in the summary, using a clean human title (e.g. "the Software Testing & Diagnostic internship at Northwind Labs"), never the raw posting title with codes, dashes or years. You may not add any skill, tool, number, project, employer or certificate that is not in the master.
 3. From the workspace, run the CLI prefix given in your prompt (call it `<CLI>`): `<CLI> cv <id> runs/<date>/cvs/<id>.md --today <date>`
 4. If it prints `CV contains facts not in master: ...`, remove those terms and run it once more. If it fails again, stop for that card and report it.
 

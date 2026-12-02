@@ -1,4 +1,4 @@
-"""pt CLI — run from the placement-team root. See docs/2026-12-02-placement-team-plan.md Task 6."""
+"""pt CLI — run from the workspace root (~/placement-team). See docs/how-it-works.md."""
 import argparse
 import json
 import re
@@ -72,11 +72,23 @@ def _row_card(r: dict) -> Card:
     return card_from_dict({k: r[k] for k in ("id", "type", "company", "role", "source", "link", "deadline")})
 
 
+def _home_city() -> str:
+    """The `city:` line in profile/candidate.md, or "" when there is none."""
+    path = PROFILE / "candidate.md"
+    if path.exists():
+        for line in path.read_text().splitlines():
+            m = re.match(r"\s*[-*]?\s*city\s*:\s*(.+)", line, re.I)
+            if m:
+                return m.group(1).strip()
+    return ""
+
+
 def cmd_finalize(today: date) -> int:
     run = RUNS / today.isoformat()
     cfg = load_settings(PROFILE / "strategy.md")
     scored = _read_cards(run / "scored.json", []) if (run / "scored.json").exists() else []
-    jobs, interns = select(scored, cfg["threshold"], cfg["job_cap"], cfg["intern_cap"])
+    jobs, interns = select(scored, cfg["threshold"], cfg["job_cap"], cfg["intern_cap"],
+                           home_city=_home_city())
     rows = load(TRACKER)
     by_id = {r["id"]: r for r in rows}
     for c in scored:

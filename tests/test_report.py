@@ -23,10 +23,17 @@ def test_threshold_drops_below_65():
     assert [j.company for j in jobs] == ["Co2"]
 
 
-def test_sort_score_then_kolkata_then_deadline():
-    jobs, _ = select([c(1, score=80, deadline="2026-12-20"), c(2, score=80, location="Kolkata"),
-                      c(3, score=90), c(4, score=80, deadline="2026-12-10")])
+def test_sort_score_then_home_city_then_deadline():
+    cards = [c(1, score=80, deadline="2026-12-20"), c(2, score=80, location="Indore"),
+             c(3, score=90), c(4, score=80, deadline="2026-12-10")]
+    jobs, _ = select(cards, home_city="indore")
     assert [j.company for j in jobs] == ["Co3", "Co2", "Co4", "Co1"]
+
+
+def test_no_home_city_means_no_city_preference():
+    jobs, _ = select([c(1, score=80, location="Kolkata", deadline="2026-12-20"),
+                      c(2, score=80, location="Pune", deadline="2026-12-10")])
+    assert [j.company for j in jobs] == ["Co2", "Co1"]
 
 
 def test_closing_soon():

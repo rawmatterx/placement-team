@@ -10,13 +10,16 @@ FOOTER = "Reply: applied 2 · skip 3 · test infosys 9 dec"
 _FAR = date(9999, 1, 1)
 
 
-def _key(c: Card):
-    return (-(c.score or 0), "kolkata" not in c.location.lower(), c.deadline or _FAR)
+def _key(c: Card, home_city: str = ""):
+    away = not (home_city and home_city.lower() in c.location.lower())
+    return (-(c.score or 0), away, c.deadline or _FAR)
 
 
 def select(cards: List[Card], threshold: int = 65, job_cap: int = 6,
-           intern_cap: int = 4) -> Tuple[List[Card], List[Card]]:
-    ok = sorted((c for c in cards if (c.score or 0) >= threshold), key=_key)
+           intern_cap: int = 4, home_city: str = "") -> Tuple[List[Card], List[Card]]:
+    """Shortlist by score; ties go to openings in the candidate's home city, then the nearest deadline."""
+    ok = sorted((c for c in cards if (c.score or 0) >= threshold),
+                key=lambda c: _key(c, home_city.strip()))
     jobs = [c for c in ok if c.type in ("job", "drive")][:job_cap]
     interns = [c for c in ok if c.type == "internship"][:intern_cap]
     return jobs, interns

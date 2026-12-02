@@ -39,7 +39,7 @@ def make_run(tmp_path, letters=True):
     (run / "drafts").mkdir()
     cards = [card(1, "drive", "Cognizant", 89, deadline="2026-12-04"),
              card(2, "job", "DBS Bank India", 78),
-             card(3, "internship", "Rolls-Royce", 66, deadline="2026-12-05", duration_months=6),
+             card(3, "internship", "Northwind Labs", 66, deadline="2026-12-05", duration_months=6),
              card(4, "internship", "Convin", 60)]
     (run / "scored.json").write_text(json.dumps(cards))
     (run / "candidates.json").write_text(json.dumps(cards))
